@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Princess Humaera 👑❤️</title>
+
+<audio id="bgMusic" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+</audio>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Segoe UI', sans-serif;
+        color: white;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    .book {
+        background: rgba(0,0,0,0.4);
+        padding: 40px;
+        border-radius: 30px;
+        max-width: 380px;
+        min-height: 340px;
+        box-shadow: 0 0 45px rgba(255,255,255,0.25);
+        animation: fade 2s ease;
+    }
+
+    h1 {
+        font-size: 26px;
+        margin-bottom: 12px;
+    }
+
+    h2 {
+        font-size: 20px;
+        margin-bottom: 18px;
+        color: #ffd6e6;
+    }
+
+    p {
+        font-size: 16px;
+        line-height: 1.8;
+        white-space: pre-line;
+        min-height: 140px;
+    }
+
+    button {
+        margin: 8px;
+        padding: 10px 22px;
+        border: none;
+        border-radius: 25px;
+        background: white;
+        color: #ff4f81;
+        font-size: 14px;
+        cursor: pointer;
+    }
+
+    .musicBtn {
+        background: transparent;
+        color: white;
+        border: 1px solid white;
+        font-size: 12px;
+    }
+
+    @keyframes fade {
+        from { opacity: 0; transform: scale(0.95); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    .heart {
+        position: absolute;
+        bottom: -20px;
+        font-size: 20px;
+        animation: float 6s linear infinite;
+        opacity: 0.7;
+    }
+
+    @keyframes float {
+        from { transform: translateY(0); opacity: 1; }
+        to { transform: translateY(-120vh); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="book">
+    <h1 id="title">For the Most Beautiful Girl in This World 💖</h1>
+    <h2 id="subtitle">My Princess, Humaera 👑</h2>
+
+    <p id="content">
+        Yeh sirf ek chota sa page hai,, jo apni chhoti si princess ke liye bohot dil se banaya hai,,, shayad meri jaan ko accha Ige...
+
+Jab bhi tum isse padho, mehsoos karna — koi door rehkar bhi tumhe dil se chah raha hai aur humesha tumhara hai...
+    </p>
+
+    <button onclick="nextPage()">Enter My Heart ❤️</button><br>
+    <button class="musicBtn" onclick="playMusic()">Play Music 🎶</button>
+</div>
+
+<script>
+const pages = [
+    {
+        title: "For the Most Beautiful Girl 💖",
+        subtitle: "My Princess, Humaera 👑",
+        text: `Yeh sab kuch maine apne dil se banaya hai…
+sirf tumhare liye 💕
+
+Tum meri zindagi ka woh hissa ho
+jiske bina sab adhoora lagta hai.`
+    },
+    {
+        title: "Happy New Year ❤️",
+        subtitle: "A New Chapter Begins",
+        text: `Iss naye saal ki sabse khoobsurat baat tum ho 💖
+Chahe hum door ho, par tum meri har subah aur har raat ho.
+
+tumhara zindagi me aana is saal ki sabse acchi baat thi,,, is saal bohot kuch bura hua meri life me kar Allah Pak ne tumko bhej kr sab manage kar diya....🌹`
+    },
+    {
+        title: "What You Are To Me 💕",
+        subtitle: "More Than Words",
+        text: `Tum meri aadat ho…
+aur aadat bhi nahi,
+tum meri zarurat ho 🤍
+
+Tumhari awaaz sunke, snaps dekh ke
+mere dil ko sukoon mil jaata hai.`
+    },
+    {
+        title: "You Make Me smile 😌",
+        subtitle: "Just By Being You",
+        text: `Kabhi kabhi sirf yeh soch ke
+chehra muskura jaata hai
+ki tum meri ho 💓
+
+Agar tum paas hoti,
+toh main tumhe bas dekhta hi rehta…`
+    },
+    {
+        title: "My Promises To You 🤞❤️",
+        subtitle: "From My Heart",
+        text: `Main vaada karta hoon…
+
+• Tumhari har feeling ko respect karunga  
+• Tumhari khamoshi bhi samjhunga  
+• Gusse mein bhi tumhe zyada daantunga nahi  
+• Tumhe kabhi akela mehsoos nahi hone dunga  
+• tumhare mood swings ko lifetime acche se handle krta rahunga
+• lifetime sirf tumhara hi rahunga
+
+Tum sirf meri mohabbat nahi,
+meri zimmedari ho 💍`
+    },
+    {
+        title: "Forever Starts Here 💫",
+        subtitle: "Always Yours",
+        text: `Yeh distance temporary hai,
+par mera pyaar permanent aur main bhi 💞
+
+Ek din yeh distance khatam kr dunga inshallah,,,
+sirf hum honge… paas 💖
+
+Happy New Year, meri jaan.
+This heart is yours — always.`
+    }
+];
+
+let pageIndex = 0;
+
+function renderPage() {
+    document.getElementById("title").innerText = pages[pageIndex].title;
+    document.getElementById("subtitle").innerText = pages[pageIndex].subtitle;
+    document.getElementById("content").innerText = pages[pageIndex].text;
+}
+
+function nextPage() {
+    if (pageIndex < pages.length - 1) {
+        pageIndex++;
+        renderPage();
+    }
+}
+
+function playMusic() {
+    document.getElementById("bgMusic").play();
+}
+
+// floating hearts
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (16 + Math.random() * 20) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}, 900);
+
+renderPage();
+</script>
+
+</body>
+</html>
